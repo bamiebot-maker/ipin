@@ -1,10 +1,9 @@
-# IPIN (ɪᴘ) — Zero-CAC Multiplayer Bill Splitting & Pollar Stellar Escrow Vault
+# IPIN (ɪᴘ) — Multiplayer Bill Splitting & Escrow Protocol on Stellar
 
-> **Theme:** Zero-CAC IT Product | HackOnVibe November 2026 Build  
-> **Team:** `lit-up` | **Live Web App:** [https://ipin.web.app](https://ipin.web.app)  
-> **Mobile Demo Video (MP4):** [https://ipin.web.app/demo_mobile.mp4](https://ipin.web.app/demo_mobile.mp4)  
-> **Mobile Demo Video (WebM):** [https://ipin.web.app/demo_mobile.webm](https://ipin.web.app/demo_mobile.webm)  
-> **Hackathon Mirror:** [x8nctjzga2ex6wc0ov6wfgar8996q9dv3qk0wpx2.hackonvibe.com](https://x8nctjzga2ex6wc0ov6wfgar8996q9dv3qk0wpx2.hackonvibe.com/)
+> **Ecosystem:** Stellar Network & Pollar Protocol  
+> **Live Web App:** [https://ipin.web.app](https://ipin.web.app)  
+> **Mobile Demo Video:** [https://ipin.web.app/demo_mobile.mp4](https://ipin.web.app/demo_mobile.mp4)  
+> **Repository:** [https://github.com/bamiebot-maker/ipin](https://github.com/bamiebot-maker/ipin)
 
 ---
 
