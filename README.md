@@ -1,5 +1,10 @@
 # IPIN (ɪᴘ) — Multiplayer Bill Splitting & Escrow Protocol on Stellar
 
+[![CI Quality Gate](https://github.com/bamiebot-maker/ipin/actions/workflows/ci.yml/badge.svg)](https://github.com/bamiebot-maker/ipin/actions)
+[![Stellar Network](https://img.shields.io/badge/Stellar-Horizon%20Testnet-blue?logo=stellar)](https://developers.stellar.org)
+[![Soroban Ready](https://img.shields.io/badge/Soroban-WASM%20Scaffold-purple?logo=rust)](contracts)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](package.json)
+
 > **Ecosystem:** Stellar Network & Pollar Protocol  
 > **Live Web App:** [https://ipin.web.app](https://ipin.web.app)  
 > **Mobile Demo Video:** [https://ipin.web.app/demo_mobile.mp4](https://ipin.web.app/demo_mobile.mp4)  
@@ -45,6 +50,24 @@ Judges can test the complete end-to-end flow in under 2 minutes:
 ---
 
 ## 3. Core Architecture & Technological Innovations
+
+```mermaid
+flowchart TD
+    Diners["Dining Group (Link / QR)"] --> App["IPIN Web App"]
+    App --> ELA["Client-Side ELA Forensics (Verify AI)"]
+    App --> Math["Zero-Drift Penny Engine"]
+    App --> Pollar["Pollar Embedded Account SDK"]
+    
+    subgraph Stellar_Blockchain["Stellar Blockchain & Soroban Layer"]
+        Pollar --> Vault["Stellar Horizon Vault (ed25519)"]
+        Pollar --> Soroban["Soroban WASM Escrow Contract"]
+        Vault --> Explorer["Stellar.Expert Verified Explorer"]
+        Soroban --> Explorer
+    end
+    
+    Explorer --> OffRamp["Direct Bank Off-Ramp"]
+    OffRamp --> Merchant["Restaurant Bank Account (No Personal Fronting)"]
+```
 
 ```
                                   [ Dining Group ]
@@ -125,3 +148,14 @@ Production build verification:
 npm run build
 ```
 - Passes strict TypeScript compilation (`tsc -b && vite build`) with zero errors.
+
+---
+
+## 6. Soroban Smart Contracts & Drips Wave Roadmap
+
+IPIN is designed with a two-phase architecture:
+- **Phase 1 (Active Horizon Testnet):** Native Stellar ed25519 Escrow Accounts + Horizon Testnet + Pollar Core SDK for sub-second consumer settlement and frictionless on/off-ramps.
+- **Phase 2 (Soroban WASM Contracts):** Decentralized Soroban WASM escrow smart contract ([`contracts/escrow/src/lib.rs`](contracts/escrow/src/lib.rs)) enabling on-chain multi-party quorum, time-locked automated refunds, and permissionless dispute settlement.
+
+Sprint issues and contribution scopes are maintained in [`.github/ISSUE_TEMPLATE/wave_task.yml`](.github/ISSUE_TEMPLATE/wave_task.yml) for Drips Wave sprint participants.
+
