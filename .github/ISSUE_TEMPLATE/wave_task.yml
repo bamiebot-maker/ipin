@@ -1,0 +1,33 @@
+name: Wave Contributor Task
+description: Track an issue or feature planned for the Drips Stellar Wave sprint
+title: "[WAVE]: "
+labels: ["Stellar Wave", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking on a Wave sprint task for IPIN on the Stellar ecosystem!
+  - type: textarea
+    id: problem
+    attributes:
+      label: Task Summary
+      description: What specific functionality, optimization, or contract upgrade is needed?
+    validations:
+      required: true
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Estimated Complexity
+      options:
+        - "Trivial (Quick fix / docs / UI polish ~100 pts)"
+        - "Medium (New component / adapter / logic ~150 pts)"
+        - "High (Soroban contract / Anchor SEP integration ~200 pts)"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: List the bullet points required for this PR to be accepted and merged.
+    validations:
+      required: true

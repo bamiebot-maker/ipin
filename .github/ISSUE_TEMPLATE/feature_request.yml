@@ -1,0 +1,17 @@
+name: Feature Proposal
+description: Suggest a new idea or improvement for IPIN
+title: "[FEATURE]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Proposal Summary
+      description: Outline the proposed feature and why it benefits users or the Stellar ecosystem.
+    validations:
+      required: true
+  - type: textarea
+    id: technical_approach
+    attributes:
+      label: Technical Approach
+      description: Any proposed technical architecture, libraries, or contract designs.
