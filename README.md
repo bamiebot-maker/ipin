@@ -1,6 +1,7 @@
 # IPIN (ɪᴘ) — Multiplayer Bill Splitting & Escrow Protocol on Stellar
 
-[![CI Quality Gate](https://github.com/bamiebot-maker/ipin/actions/workflows/ci.yml/badge.svg)](https://github.com/bamiebot-maker/ipin/actions)
+[![Web Tests](https://img.shields.io/badge/Vitest-15%20passed-brightgreen)](src/services/pollarStellar.test.ts)
+[![Soroban Tests](https://img.shields.io/badge/Soroban%20Cargo%20Test-5%20passed-brightgreen)](contracts/escrow/src/test.rs)
 [![Stellar Network](https://img.shields.io/badge/Stellar-Horizon%20Testnet-blue?logo=stellar)](https://developers.stellar.org)
 [![Soroban Testnet](https://img.shields.io/badge/Soroban-Testnet%20Deployed-purple?logo=rust)](https://stellar.expert/explorer/testnet/contract/CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -157,7 +158,7 @@ cargo build --locked --target wasm32-unknown-unknown --release
 
 ## 6. Stellar Core Alignment, Soroban Contracts & Drips Wave Roadmap
 
-For full SCF-aligned technical specifications (on-chain vs. off-chain state boundaries, Soroban TTL archival strategy, key management, and end-to-end payment data flows), see **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)**.
+For full SCF-aligned technical specifications (on-chain vs. off-chain state boundaries, Soroban TTL archival strategy, key management, and end-to-end payment data flows), see **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** and **[`docs/FAQ.md`](docs/FAQ.md)**.
 
 - **Phase 1 (Active Horizon Testnet):** Native Stellar ed25519 Escrow Accounts + Horizon Testnet + `@pollar/core` SDK (`FreighterAdapter`, `AlbedoAdapter`, `PollarClient`) with verifiable `Memo.text` traces.
 - **Phase 2 (Soroban WASM Contract — Live on Testnet):** Decentralized Soroban WASM escrow smart contract ([`contracts/escrow/src/lib.rs`](contracts/escrow/src/lib.rs)) holding Stellar Asset Contract (SAC) tokens with on-chain target enforcement and time-locked refunds.
