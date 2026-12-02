@@ -20,6 +20,8 @@ import { StellarVaultDetails, Currency } from '../types';
 // Horizon Testnet & Soroban RPC Endpoints
 export const HORIZON_TESTNET_URL = 'https://horizon-testnet.stellar.org';
 export const SOROBAN_TESTNET_RPC_URL = 'https://soroban-testnet.stellar.org';
+export const SOROBAN_ESCROW_CONTRACT_ID = 'CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET';
+export const SOROBAN_ESCROW_EXPLORER_URL = `https://stellar.expert/explorer/testnet/contract/${SOROBAN_ESCROW_CONTRACT_ID}`;
 const FRIENDBOT_URL = 'https://friendbot.stellar.org';
 
 export const horizonServer = new Horizon.Server(HORIZON_TESTNET_URL);

@@ -20,6 +20,7 @@ import {
 import { Room, SplitCalculationResult, Participant } from '../types';
 import { formatMoney } from '../utils/splitMath';
 import { PollarOffRampModal } from './PollarOffRampModal';
+import { SOROBAN_ESCROW_CONTRACT_ID, SOROBAN_ESCROW_EXPLORER_URL } from '../services/pollarStellar';
 
 interface HomeDashboardViewProps {
   room: Room;
@@ -279,6 +280,18 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               className="h-full bg-[#B4F32D] rounded-full transition-all duration-500 ease-out"
               style={{ width: `${splitResult.collectionProgressPercent}%` }}
             />
+          </div>
+          <div className="flex items-center justify-between text-[9px] text-slate-400 pt-0.5">
+            <span>Soroban Escrow Contract (Testnet):</span>
+            <a
+              href={SOROBAN_ESCROW_EXPLORER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-slate-200 hover:text-[#B4F32D] hover:underline flex items-center gap-0.5"
+            >
+              <span>{SOROBAN_ESCROW_CONTRACT_ID.slice(0, 6)}...{SOROBAN_ESCROW_CONTRACT_ID.slice(-4)}</span>
+              <ExternalLink className="h-2.5 w-2.5" />
+            </a>
           </div>
         </div>
 

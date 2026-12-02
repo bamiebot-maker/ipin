@@ -4,6 +4,7 @@ import {
   buildStellarMemoText,
   mapStellarError,
   createRoomStellarVault,
+  SOROBAN_ESCROW_CONTRACT_ID,
 } from './pollarStellar';
 
 describe('Pollar & Stellar integration helpers', () => {
@@ -42,5 +43,10 @@ describe('Pollar & Stellar integration helpers', () => {
     expect(vault.vaultAddress.length).toBe(56);
     expect(vault.network).toBe('testnet');
     expect(vault.offRampStatus).toBe('POOLING');
+  });
+
+  it('exposes the deployed Stellar Testnet Soroban escrow contract ID', () => {
+    expect(SOROBAN_ESCROW_CONTRACT_ID.startsWith('C')).toBe(true);
+    expect(SOROBAN_ESCROW_CONTRACT_ID.length).toBe(56);
   });
 });

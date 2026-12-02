@@ -2,7 +2,7 @@
 
 [![CI Quality Gate](https://github.com/bamiebot-maker/ipin/actions/workflows/ci.yml/badge.svg)](https://github.com/bamiebot-maker/ipin/actions)
 [![Stellar Network](https://img.shields.io/badge/Stellar-Horizon%20Testnet-blue?logo=stellar)](https://developers.stellar.org)
-[![Soroban Ready](https://img.shields.io/badge/Soroban-WASM%20Scaffold-purple?logo=rust)](contracts)
+[![Soroban Testnet](https://img.shields.io/badge/Soroban-Testnet%20Deployed-purple?logo=rust)](https://stellar.expert/explorer/testnet/contract/CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Ecosystem:** Stellar Network & Pollar Protocol  
@@ -133,10 +133,10 @@ npm run test
 ```
 ```
  ✓ src/utils/splitMath.test.ts (10 tests)
- ✓ src/services/pollarStellar.test.ts (4 tests)
+ ✓ src/services/pollarStellar.test.ts (5 tests)
 
  Test Files  2 passed (2)
-      Tests  14 passed (14)
+      Tests  15 passed (15)
 ```
 
 Production build verification:
@@ -160,7 +160,10 @@ cargo build --locked --target wasm32-unknown-unknown --release
 For full SCF-aligned technical specifications (on-chain vs. off-chain state boundaries, Soroban TTL archival strategy, key management, and end-to-end payment data flows), see **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)**.
 
 - **Phase 1 (Active Horizon Testnet):** Native Stellar ed25519 Escrow Accounts + Horizon Testnet + `@pollar/core` SDK (`FreighterAdapter`, `AlbedoAdapter`, `PollarClient`) with verifiable `Memo.text` traces.
-- **Phase 2 (Soroban WASM Contracts):** Decentralized Soroban WASM escrow smart contract ([`contracts/escrow/src/lib.rs`](contracts/escrow/src/lib.rs)) holding Stellar Asset Contract (SAC) tokens with on-chain target enforcement and time-locked refunds.
+- **Phase 2 (Soroban WASM Contract — Live on Testnet):** Decentralized Soroban WASM escrow smart contract ([`contracts/escrow/src/lib.rs`](contracts/escrow/src/lib.rs)) holding Stellar Asset Contract (SAC) tokens with on-chain target enforcement and time-locked refunds.
+  - **Deployed Testnet Contract ID:** `CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET` ([View on Stellar.Expert](https://stellar.expert/explorer/testnet/contract/CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET))
+  - **Deploy Tx Hash:** `ac6a70c2b200e7f115bbb43caf3f08421bab8243d000e38dfa4d7334f32a7497`
+  - **WASM SHA-256:** `d25dfbc9f6eeb1baff853ba1f8aae876ad6991ea46ba356448e5891ffb8e4edc`
 - **Ecosystem Directory Profile:** [`stellar-ecosystem.yaml`](stellar-ecosystem.yaml) (modeled on `lumenloop/stellar-ecosystem-db`).
 
 Sprint issues and contribution scopes are maintained in [`.github/ISSUE_TEMPLATE/wave_task.yml`](.github/ISSUE_TEMPLATE/wave_task.yml) for Drips Wave sprint participants.

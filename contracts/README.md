@@ -2,6 +2,19 @@
 
 This directory contains the Soroban Rust smart contracts that power the Phase 2 decentralized escrow vaults on the Stellar network.
 
+## Live Stellar Testnet Deployment
+
+- **Contract ID:** `CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET`
+- **Explorer:** [Stellar.Expert Testnet Contract](https://stellar.expert/explorer/testnet/contract/CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET)
+- **WASM Upload Tx:** `f4d5582f9c3c4f1b0dfd8234f4f932c178d79ddd7e14d7fb1cff579bda56e312`
+- **Contract Deploy Tx:** `ac6a70c2b200e7f115bbb43caf3f08421bab8243d000e38dfa4d7334f32a7497`
+- **WASM SHA-256:** `d25dfbc9f6eeb1baff853ba1f8aae876ad6991ea46ba356448e5891ffb8e4edc`
+
+Reproduce deployment to Testnet with Node + `@stellar/stellar-sdk`:
+```bash
+node scripts/deploy_soroban_testnet.mjs
+```
+
 ---
 
 ## Architecture Overview

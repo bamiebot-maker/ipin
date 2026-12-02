@@ -29,6 +29,13 @@ attributes:
     - "@pollar/core (FreighterAdapter, AlbedoAdapter, PollarClient)"
     - "Horizon Testnet"
     - "Soroban Escrow Contract (contracts/escrow)"
+  testnet:
+    contracts:
+      - name: IpinEscrowContract
+        address: CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET
+        explorer: https://stellar.expert/explorer/testnet/contract/CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET
+        deploy_tx: ac6a70c2b200e7f115bbb43caf3f08421bab8243d000e38dfa4d7334f32a7497
+        wasm_sha256: d25dfbc9f6eeb1baff853ba1f8aae876ad6991ea46ba356448e5891ffb8e4edc
   operating_region:
     - Africa
     - Global

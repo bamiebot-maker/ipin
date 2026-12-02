@@ -34,6 +34,11 @@ IPIN replaces personal fronting with a **per-bill Stellar Escrow Vault**:
 - **Human-Readable Error Mapping:** `mapStellarError()` translates raw Horizon result codes (`op_underfunded`, `op_no_destination`, `tx_bad_seq`) into actionable user messages.
 
 ### B. Soroban Smart Contract (`contracts/escrow/src/lib.rs`)
+- **Live Stellar Testnet Contract ID:** `CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET`
+- **Contract Explorer:** [Stellar.Expert Testnet Contract](https://stellar.expert/explorer/testnet/contract/CDSU7RB2K5YH5KH4NYAANGW3H4PC3QQE3CSJRYLLGGPDRT2EMZRPN3ET)
+- **WASM Upload Tx:** `f4d5582f9c3c4f1b0dfd8234f4f932c178d79ddd7e14d7fb1cff579bda56e312`
+- **Contract Deploy Tx:** `ac6a70c2b200e7f115bbb43caf3f08421bab8243d000e38dfa4d7334f32a7497`
+
 The `IpinEscrowContract` manages trustless Stellar Asset Contract (SAC) token custody:
 - `initialize(env, host, merchant, token, target_amount, deadline)`: Binds a vault to a SAC token (e.g., USDC), merchant address, target bill amount, and collection deadline. Extends instance TTL (`30 days` bump).
 - `deposit(env, diner, amount)`: Transfers SAC tokens (`token::Client::transfer`) from the diner to the contract address, records persistent per-diner balance with TTL extension, and emits `("escrow", "deposit")`.
