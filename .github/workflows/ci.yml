@@ -8,7 +8,7 @@ on:
 
 jobs:
   test-and-build:
-    name: Unit Tests & Build Verification
+    name: Web Unit Tests & Build Verification
     runs-on: ubuntu-latest
 
     steps:
@@ -29,3 +29,24 @@ jobs:
 
       - name: Verify TypeScript & production build
         run: npm run build
+
+  soroban-contract:
+    name: Soroban Smart Contract Tests & WASM Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Rust Toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Run Soroban Escrow Unit Tests
+        working-directory: contracts/escrow
+        run: cargo test --locked
+
+      - name: Build Soroban WASM Artifact
+        working-directory: contracts/escrow
+        run: cargo build --locked --target wasm32-unknown-unknown --release

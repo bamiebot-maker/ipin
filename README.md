@@ -3,7 +3,7 @@
 [![CI Quality Gate](https://github.com/bamiebot-maker/ipin/actions/workflows/ci.yml/badge.svg)](https://github.com/bamiebot-maker/ipin/actions)
 [![Stellar Network](https://img.shields.io/badge/Stellar-Horizon%20Testnet-blue?logo=stellar)](https://developers.stellar.org)
 [![Soroban Ready](https://img.shields.io/badge/Soroban-WASM%20Scaffold-purple?logo=rust)](contracts)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Ecosystem:** Stellar Network & Pollar Protocol  
 > **Live Web App:** [https://ipin.web.app](https://ipin.web.app)  
@@ -133,14 +133,10 @@ npm run test
 ```
 ```
  ✓ src/utils/splitMath.test.ts (10 tests)
-   ✓ correctly formats money with international currency symbols
-   ✓ splits uneven amounts with exact penny balancing (no lost cents)
-   ✓ splits shared items equally among co-claimers
-   ✓ distributes tax, service fee, and tip proportionally with zero penny drift
-   ✓ handles JPY zero-decimal calculations accurately
+ ✓ src/services/pollarStellar.test.ts (4 tests)
 
- Test Files  1 passed (1)
-      Tests  10 passed (10)
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
 ```
 
 Production build verification:
@@ -149,13 +145,23 @@ npm run build
 ```
 - Passes strict TypeScript compilation (`tsc -b && vite build`) with zero errors.
 
+Soroban smart contract verification:
+```bash
+cd contracts/escrow
+cargo test --locked
+cargo build --locked --target wasm32-unknown-unknown --release
+```
+- Executes 5 Soroban Rust unit tests covering SAC token `deposit`, `release_to_merchant`, time-locked `refund`, and unauthorized-release guards.
+
 ---
 
-## 6. Soroban Smart Contracts & Drips Wave Roadmap
+## 6. Stellar Core Alignment, Soroban Contracts & Drips Wave Roadmap
 
-IPIN is designed with a two-phase architecture:
-- **Phase 1 (Active Horizon Testnet):** Native Stellar ed25519 Escrow Accounts + Horizon Testnet + Pollar Core SDK for sub-second consumer settlement and frictionless on/off-ramps.
-- **Phase 2 (Soroban WASM Contracts):** Decentralized Soroban WASM escrow smart contract ([`contracts/escrow/src/lib.rs`](contracts/escrow/src/lib.rs)) enabling on-chain multi-party quorum, time-locked automated refunds, and permissionless dispute settlement.
+For full SCF-aligned technical specifications (on-chain vs. off-chain state boundaries, Soroban TTL archival strategy, key management, and end-to-end payment data flows), see **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)**.
+
+- **Phase 1 (Active Horizon Testnet):** Native Stellar ed25519 Escrow Accounts + Horizon Testnet + `@pollar/core` SDK (`FreighterAdapter`, `AlbedoAdapter`, `PollarClient`) with verifiable `Memo.text` traces.
+- **Phase 2 (Soroban WASM Contracts):** Decentralized Soroban WASM escrow smart contract ([`contracts/escrow/src/lib.rs`](contracts/escrow/src/lib.rs)) holding Stellar Asset Contract (SAC) tokens with on-chain target enforcement and time-locked refunds.
+- **Ecosystem Directory Profile:** [`stellar-ecosystem.yaml`](stellar-ecosystem.yaml) (modeled on `lumenloop/stellar-ecosystem-db`).
 
 Sprint issues and contribution scopes are maintained in [`.github/ISSUE_TEMPLATE/wave_task.yml`](.github/ISSUE_TEMPLATE/wave_task.yml) for Drips Wave sprint participants.
 

@@ -1,0 +1,35 @@
+# Metadata modeled after https://github.com/lumenloop/stellar-ecosystem-db
+title: IPIN
+other_names:
+  - IPIN Escrow Protocol
+parent: null
+description: >-
+  Multiplayer dining bill-splitting and non-custodial escrow protocol built on
+  Stellar and Pollar SDK. Eliminates personal fronting by pooling diner shares
+  into an on-chain Stellar vault and settling directly to merchant accounts,
+  protected by client-side Error Level Analysis (ELA) receipt forensics.
+links:
+  website:
+    - ipin.web.app
+  github:
+    - github.com/bamiebot-maker/ipin
+attributes:
+  category: Payments & Consumer Apps
+  tags:
+    - Web
+    - Payments
+    - Escrow
+    - Soroban
+    - Pollar SDK
+    - Multi-Currency
+    - Fraud Forensics
+  integration_partner: Pollar (@pollar/core)
+  stellar_components:
+    - "@stellar/stellar-sdk"
+    - "@pollar/core (FreighterAdapter, AlbedoAdapter, PollarClient)"
+    - "Horizon Testnet"
+    - "Soroban Escrow Contract (contracts/escrow)"
+  operating_region:
+    - Africa
+    - Global
+  license: MIT

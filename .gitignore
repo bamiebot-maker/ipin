@@ -12,4 +12,7 @@ dist-ssr
 demo_recordings/
 *.webm
 *.mp4
+contracts/**/target/
+contracts/**/test_snapshots/
+
 

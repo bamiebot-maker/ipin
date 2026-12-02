@@ -16,7 +16,12 @@ import {
 } from 'lucide-react';
 import { Room, Participant, Transaction } from '../types';
 import { formatMoney } from '../utils/splitMath';
-import { quotePollarOnRamp, executePollarOnRamp } from '../services/pollarStellar';
+import { 
+  quotePollarOnRamp, 
+  executePollarOnRamp, 
+  connectExternalStellarWallet,
+  ConnectedStellarWallet 
+} from '../services/pollarStellar';
 import confetti from 'canvas-confetti';
 
 interface PollarCheckoutModalProps {
@@ -43,6 +48,9 @@ export const PollarCheckoutModal: React.FC<PollarCheckoutModalProps> = ({
   const [secondsRemaining, setSecondsRemaining] = useState(300); // 5-minute checkout session
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingStage, setProcessingStage] = useState<'IDLE' | 'VERIFYING_FIAT' | 'STELLAR_MINTING' | 'DONE'>('IDLE');
+  const [connectedWallet, setConnectedWallet] = useState<ConnectedStellarWallet | null>(null);
+  const [isConnectingWallet, setIsConnectingWallet] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const quote = quotePollarOnRamp(currentOwed, room.currency);
 
@@ -59,6 +67,7 @@ export const PollarCheckoutModal: React.FC<PollarCheckoutModalProps> = ({
       setSecondsRemaining(300);
       setIsProcessing(false);
       setProcessingStage('IDLE');
+      setErrorMsg(null);
       return;
     }
 
@@ -82,21 +91,36 @@ export const PollarCheckoutModal: React.FC<PollarCheckoutModalProps> = ({
     return `${mins}:${remSecs < 10 ? '0' : ''}${remSecs}`;
   };
 
+  const handleConnectWallet = async (provider: 'freighter' | 'albedo') => {
+    setErrorMsg(null);
+    setIsConnectingWallet(true);
+    try {
+      const wallet = await connectExternalStellarWallet(provider);
+      setConnectedWallet(wallet);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to connect Stellar wallet.');
+    } finally {
+      setIsConnectingWallet(false);
+    }
+  };
+
   const handleSimulatePayment = async () => {
+    setErrorMsg(null);
     setIsProcessing(true);
     setProcessingStage('VERIFYING_FIAT');
 
     try {
-      // Step 1: Simulate bank fiat transfer verification
-      await new Promise((res) => setTimeout(res, 900));
+      // Step 1: Verify local payment rail or prepare external wallet XDR
+      await new Promise((res) => setTimeout(res, 700));
 
-      // Step 2: Call real Pollar SDK & Stellar testnet vault deposit
+      // Step 2: Execute real Stellar Testnet deposit via Pollar / Horizon
       setProcessingStage('STELLAR_MINTING');
       const rampResult = await executePollarOnRamp({
         amountFiat: currentOwed,
         currency: room.currency,
         vaultAddress: room.stellarVault?.vaultAddress || 'GD3EP2FQ5EQQQYTFPRBODQ5UUVC35RCFCFZ3TFFGUVRHQBPBWJYZPEXZ',
         senderName: participant.name,
+        externalWallet: selectedRail === 'STELLAR_WALLET' ? connectedWallet : null,
       });
 
       setProcessingStage('DONE');
@@ -114,7 +138,10 @@ export const PollarCheckoutModal: React.FC<PollarCheckoutModalProps> = ({
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         status: 'COMPLETED',
         stellarTxHash: rampResult.txHash,
-        notes: `Pollar On-Ramp deposit into Stellar vault (${rampResult.usdcFunded} USDC)`,
+        notes:
+          rampResult.signingMode === 'external-wallet'
+            ? `Signed via ${connectedWallet?.walletType} into Stellar vault (${rampResult.usdcFunded} USDC eq.)`
+            : `Pollar On-Ramp deposit into Stellar vault (${rampResult.usdcFunded} USDC eq.)`,
       };
 
       confetti({ particleCount: 75, spread: 80, origin: { y: 0.6 } });
@@ -122,6 +149,7 @@ export const PollarCheckoutModal: React.FC<PollarCheckoutModalProps> = ({
       onClose();
     } catch (err) {
       console.error('Pollar checkout failed:', err);
+      setErrorMsg(err instanceof Error ? err.message : 'Stellar checkout failed. Please retry.');
       setIsProcessing(false);
       setProcessingStage('IDLE');
     }
@@ -320,7 +348,7 @@ export const PollarCheckoutModal: React.FC<PollarCheckoutModalProps> = ({
 
         {/* Rail 3: Direct Stellar Web3 Wallet */}
         {selectedRail === 'STELLAR_WALLET' && (
-          <div className="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2 text-xs">
+          <div className="rounded-2xl bg-white/5 border border-white/10 p-3 space-y-2.5 text-xs">
             <div className="flex items-center justify-between text-[10px] font-bold text-[#B4F32D] uppercase">
               <span>Stellar Testnet Deposit</span>
               <a
@@ -337,9 +365,67 @@ export const PollarCheckoutModal: React.FC<PollarCheckoutModalProps> = ({
             <div className="p-2 rounded-xl bg-[#051F10] border border-white/10 font-mono text-[10px] break-all text-slate-200">
               {room.stellarVault?.vaultAddress || 'GD3EP2FQ5EQQQYTFPRBODQ5UUVC35RCFCFZ3TFFGUVRHQBPBWJYZPEXZ'}
             </div>
+
+            {connectedWallet ? (
+              <div className="rounded-xl bg-[#B4F32D]/15 border border-[#B4F32D]/40 p-2.5 flex items-center justify-between">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold text-[#B4F32D] uppercase">
+                    Connected ({connectedWallet.walletType})
+                  </div>
+                  <div className="font-mono text-[11px] text-white truncate">
+                    {connectedWallet.address.slice(0, 8)}...{connectedWallet.address.slice(-6)}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setConnectedWallet(null)}
+                  className="text-[10px] text-slate-300 hover:text-white underline cursor-pointer shrink-0"
+                >
+                  Disconnect
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2 pt-0.5">
+                <button
+                  type="button"
+                  disabled={isConnectingWallet}
+                  onClick={() => handleConnectWallet('freighter')}
+                  className="rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold py-2 px-2.5 text-[11px] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Smartphone className="h-3.5 w-3.5 text-[#B4F32D]" />
+                  <span>Connect Freighter</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isConnectingWallet}
+                  onClick={() => handleConnectWallet('albedo')}
+                  className="rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold py-2 px-2.5 text-[11px] flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Zap className="h-3.5 w-3.5 text-[#B4F32D]" />
+                  <span>Connect Albedo</span>
+                </button>
+              </div>
+            )}
+
             <p className="text-[10px] text-slate-300 text-center">
-              Send <strong className="text-white font-mono">{quote.usdcAmount} USDC</strong> directly from Freighter, Lobstr, or any Stellar wallet.
+              {connectedWallet
+                ? `Tap below to sign and submit ${quote.usdcAmount} USDC eq. on Stellar Testnet.`
+                : `Connect Freighter/Albedo to sign yourself, or tap below to settle via Pollar Testnet Anchor.`}
             </p>
+          </div>
+        )}
+
+        {/* Human-readable Error Banner (UX Readiness) */}
+        {errorMsg && (
+          <div className="mt-3 rounded-xl bg-rose-500/15 border border-rose-400/40 p-2.5 text-[11px] text-rose-200 flex items-start justify-between gap-2">
+            <span>{errorMsg}</span>
+            <button
+              type="button"
+              onClick={() => setErrorMsg(null)}
+              className="text-rose-100 underline shrink-0 cursor-pointer"
+            >
+              Dismiss
+            </button>
           </div>
         )}
 

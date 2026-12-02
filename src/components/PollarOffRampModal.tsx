@@ -33,6 +33,7 @@ export const PollarOffRampModal: React.FC<PollarOffRampModalProps> = ({
   const [isProcessing, setIsProcessing] = useState(false);
   const [stepStatus, setStepStatus] = useState('');
   const [result, setResult] = useState<PollarOffRampExecutionResult | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -45,6 +46,7 @@ export const PollarOffRampModal: React.FC<PollarOffRampModalProps> = ({
   };
 
   const handleExecuteOffRamp = async () => {
+    setErrorMsg(null);
     setIsProcessing(true);
     setStepStatus('Locking Stellar Testnet Escrow Vault...');
     await new Promise((r) => setTimeout(r, 600));
@@ -73,6 +75,7 @@ export const PollarOffRampModal: React.FC<PollarOffRampModalProps> = ({
       onOffRampSuccess(res);
     } catch (err) {
       console.error('Off-ramp failed:', err);
+      setErrorMsg(err instanceof Error ? err.message : 'Off-ramp settlement failed. Please retry.');
       setIsProcessing(false);
     }
   };
@@ -150,6 +153,13 @@ export const PollarOffRampModal: React.FC<PollarOffRampModalProps> = ({
                 Host touches zero money. The contract releases the pool directly to the restaurant's local bank.
               </p>
             </div>
+
+            {/* Error Banner */}
+            {errorMsg && (
+              <div className="rounded-xl bg-rose-500/15 border border-rose-400/40 p-2.5 text-[11px] text-rose-200">
+                {errorMsg}
+              </div>
+            )}
 
             {/* Action Button */}
             <button
