@@ -19,3 +19,10 @@ If you discover a security vulnerability within IPIN:
 
 - IPIN client vaults generate keys on the client device. 
 - Private keys must never be logged, committed to source code, or transmitted to any third-party analytics.
+
+## Automated PR Malware & Supply-Chain Scanning
+
+Every pull request is gated by `.github/workflows/security.yml` and `npm run security:check`:
+- **Static Malware & Drainer Scanner (`scripts/pr_security_scan.mjs`):** Blocks dynamic code execution (`eval`, `new Function`), hex/unicode obfuscation, unexpected binary executables, hardcoded secrets (`S...` Stellar seeds, tokens), `unsafe` Rust blocks in Soroban contracts, malicious `package.json` lifecycle hooks, and unauthorized outbound URLs in `src/`.
+- **Supply-Chain Isolation:** Installs dependencies with `npm ci --ignore-scripts` and audits via `npm audit --audit-level=high` plus GitHub Dependency Review.
+- **CodeQL SAST:** Scans JavaScript/TypeScript code paths for injection, XSS, and unsafe dataflows.

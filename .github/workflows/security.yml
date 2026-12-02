@@ -1,0 +1,66 @@
+name: PR Security & Malware Gate
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
+
+jobs:
+  malware-and-supply-chain-scan:
+    name: Static Malware, Secret & Supply-Chain Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout PR code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run IPIN Static Malware, Drainer & Secret Scanner
+        run: node scripts/pr_security_scan.mjs
+
+      - name: Install Dependencies Safely (Ignoring Lifecycle Scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Audit npm Dependencies for Known Vulnerabilities
+        run: npm audit --audit-level=high
+
+  dependency-review:
+    name: PR Dependency Review
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Dependency Review (CVEs & Licenses)
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+  codeql-sast:
+    name: CodeQL Static Application Security Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL (JavaScript / TypeScript)
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3

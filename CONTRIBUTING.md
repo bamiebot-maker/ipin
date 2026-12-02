@@ -45,6 +45,11 @@ Verify strict TypeScript build:
 npm run build
 ```
 
+Run the automated malware, secret, and supply-chain security check:
+```bash
+npm run security:check
+```
+
 ---
 
 ## 3. Contribution Workflow for Drips Wave

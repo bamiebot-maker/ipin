@@ -22,3 +22,4 @@ Closes #
 ## Stellar & Security Considerations
 - [ ] Verified on Stellar Testnet (if applicable)
 - [ ] No private keys or sensitive credentials exposed
+- [ ] Security & malware check passes (`npm run security:check`)
