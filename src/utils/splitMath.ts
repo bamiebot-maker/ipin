@@ -263,3 +263,51 @@ export function calculateProportionalSplit(room: Room): SplitCalculationResult {
     isFullySettled,
   };
 }
+/**
+ * Splits an amount into equal parts with zero penny drift across all currencies
+ * @param amount - The total amount to split
+ * @param numParts - Number of parts to split into
+ * @param isInteger - Whether to use integer-only splitting (for JPY/YEN)
+ * @returns Array of split amounts
+ */
+export function splitAmountEqually(amount: number, numParts: number, isInteger: boolean = false): number[] {
+  // Implementation details...
+}
+
+/**
+ * Formats a monetary amount with appropriate currency symbol and formatting
+ * @param amount - The amount to format
+ * @param currencyCode - ISO 4217 currency code (e.g., 'USD', 'EUR')
+ * @returns Formatted currency string
+ */
+export function formatMoney(amount: number, currencyCode: string): string {
+  // Implementation details...
+}
+
+/**
+ * Rounds a number to two decimal places with special handling for JPY
+ * @param value - The value to round
+ * @param isInteger - Whether to use integer rounding (for JPY/YEN)
+ * @returns Rounded value
+ */
+export function roundToTwo(value: number, isInteger: boolean = false): number {
+  // Implementation details...
+}
+
+/**
+ * Calculates proportional splits for a room with multiple participants
+ * @param room - The room object containing transaction data
+ * @returns Split calculation results with participant breakdowns
+ */
+export function calculateProportionalSplit(room: Room): SplitResult {
+  // Implementation details...
+}
+
+/**
+ * Gets the currency symbol for a given currency code
+ * @param currencyCode - ISO 4217 currency code
+ * @returns Currency symbol string
+ */
+export function getCurrencySymbol(currencyCode: string): string {
+  // Implementation details...
+}

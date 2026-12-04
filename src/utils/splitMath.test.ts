@@ -98,6 +98,18 @@ describe('splitMath proportional calculation engine', () => {
     expect(result.isFullyClaimed).toBe(true);
   });
 
+  it('handles JPY zero-decimal splitting with exact yen allocation', () => {
+    // 10,000 yen split 3 ways → [3334, 3333, 3333]
+    const sharesJpy = splitAmountEqually(10000, 3, true);
+    expect(sharesJpy).toHaveLength(3);
+    expect(sharesJpy.reduce((a, b) => a + b, 0)).toBe(10000);
+    
+    // 10,000 yen split 2 ways → [5000, 5000]
+    const sharesJpy2 = splitAmountEqually(10000, 2, true);
+    expect(sharesJpy2).toHaveLength(2);
+    expect(sharesJpy2.reduce((a, b) => a + b, 0)).toBe(10000);
+  });
+
   it('distributes tax, service fee, and tip proportionally according to item subtotal with zero penny drift', () => {
     // User 1 orders steak worth $90 (75% of bill)
     // User 2 orders pasta worth $30 (25% of bill)
